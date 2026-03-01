@@ -1,0 +1,70 @@
+@use "variable" as v;
+@use "mixin" as m;
+
+.puzzle {
+  width: 400px;
+  margin: 0 auto;
+
+  header {
+    @include m.box-size(400px, 100px);
+    background-color: v.$navy;
+    position: relative;
+
+    .white-box {
+      @include m.box-size(160px, 60px);
+      background-color: v.$white;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+
+      @each $name, $color in v.$header-box-map {
+        .#{$name}-box {
+          @include m.box-size(40px, 40px);
+          background-color: $color;
+        }
+      }
+    }
+  }
+
+  .container {
+    display: flex;
+  }
+
+  aside {
+    @include m.box-size(150px, 250px);
+    background-color: v.$green;
+  }
+
+  main {
+    @include m.box-size(250px, 250px);
+    background-color: v.$red;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 40px;
+    gap: 10px;
+
+    @each $name, $color in v.$main-box-map {
+      .#{$name}-rect-wrapper {
+        background-color: v.$white;
+        padding: 5px;
+        display: flex;
+
+      .#{$name}-rect {
+        @include m.box-size(140px, 40px);
+        background-color: $color;
+      }
+      }
+    }
+}
+
+  footer {
+    @include m.box-size(400px, 100px);
+    background-color: v.$brown;
+  }
+}
